@@ -1,0 +1,9 @@
+services:
+  wall:
+    build: .
+    container_name: wall
+    restart: unless-stopped
+    # Chỉ mở cho máy chủ (cloudflared chạy trực tiếp trên host).
+    # Nếu cloudflared chạy trong Docker cùng network thì có thể bỏ phần ports.
+    ports:
+      - "127.0.0.1:4173:80"
